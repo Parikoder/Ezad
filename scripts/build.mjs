@@ -1,6 +1,7 @@
 // Builds binary assets (logo/icons PNG + extension zip) from source, so the
 // repo stays text-only. Runs locally and as Vercel's build command.
-import { deflateSync, deflateRawSync } from "node:zlib";
+import { deflateSync, deflateRawSync, inflateSync } from "node:zlib";
+import { LOGO_PNG_BASE64 } from "./logo-data.mjs";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
@@ -40,24 +41,54 @@ function png(size, pixel) {
     chunk("IHDR", ihdr), chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0)),
   ]);
 }
-// Logo: dark rounded square, green shield outline, slash (blocked).
+// Logo: black samurai slashing an AD sign, ukiyo-e floating world style.
+// Embedded as base64 (scripts/logo-data.mjs); decoded and resized here.
+function decodePng(buf) {
+  let pos = 8, width, height, colorType, palette = null;
+  const idat = [];
+  while (pos < buf.length) {
+    const len = buf.readUInt32BE(pos), type = buf.toString("ascii", pos + 4, pos + 8);
+    const data = buf.subarray(pos + 8, pos + 8 + len);
+    if (type === "IHDR") { width = data.readUInt32BE(0); height = data.readUInt32BE(4); colorType = data[9]; }
+    else if (type === "PLTE") palette = data;
+    else if (type === "IDAT") idat.push(data);
+    pos += 12 + len;
+  }
+  const channels = colorType === 6 ? 4 : colorType === 2 ? 3 : 1;
+  const raw = inflateSync(Buffer.concat(idat));
+  const stride = width * channels, out = Buffer.alloc(height * stride);
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (stride + 1)], row = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
+    const prev = y ? out.subarray((y - 1) * stride, y * stride) : Buffer.alloc(stride);
+    const cur = out.subarray(y * stride, (y + 1) * stride);
+    for (let i = 0; i < stride; i++) {
+      const a = i >= channels ? cur[i - channels] : 0, b = prev[i], c = i >= channels ? prev[i - channels] : 0;
+      let v = row[i];
+      if (filter === 1) v += a; else if (filter === 2) v += b;
+      else if (filter === 3) v += (a + b) >> 1;
+      else if (filter === 4) { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
+      cur[i] = v & 0xff;
+    }
+  }
+  const rgba = Buffer.alloc(width * height * 4);
+  for (let i = 0; i < width * height; i++) {
+    if (colorType === 3) { const p = out[i] * 3; rgba.set([palette[p], palette[p + 1], palette[p + 2], 255], i * 4); }
+    else if (colorType === 2) rgba.set([out[i * 3], out[i * 3 + 1], out[i * 3 + 2], 255], i * 4);
+    else rgba.set(out.subarray(i * 4, i * 4 + 4), i * 4);
+  }
+  return { width, height, rgba };
+}
+const logo = decodePng(Buffer.from(LOGO_PNG_BASE64.replace(/\s/g, ""), "base64"));
 function logoPixel(u, v) {
-  const r = 0.24, inX = Math.min(u, 1 - u), inY = Math.min(v, 1 - v);
-  const corner = Math.hypot(Math.max(0, r - inX), Math.max(0, r - inY));
-  if (inX < r && inY < r && corner > r) return [0, 0, 0, 0];
-  const cx = 0.5, top = 0.20, bottom = 0.82, half = 0.26;
-  const t = (v - top) / (bottom - top);
-  const shieldHalf = t < 0.15 ? half * (0.55 + 3 * t) : half * (1 - Math.max(0, t - 0.45) * 1.8);
-  const inShield = t >= 0 && t <= 1 && Math.abs(u - cx) <= shieldHalf;
-  const inner = t >= 0.07 && t <= 0.93 && Math.abs(u - cx) <= shieldHalf - 0.055;
-  const slash = Math.abs((u - cx) + (v - 0.51)) < 0.035 && Math.abs(u - cx) < 0.17 && Math.abs(v - 0.51) < 0.17;
-  if (slash || (inShield && !inner)) return [52, 255, 170, 255];
-  return [10, 10, 12, 255];
+  const x = Math.min(logo.width - 1, Math.floor(u * logo.width));
+  const y = Math.min(logo.height - 1, Math.floor(v * logo.height));
+  const i = (y * logo.width + x) * 4;
+  return [logo.rgba[i], logo.rgba[i + 1], logo.rgba[i + 2], logo.rgba[i + 3]];
 }
 
 mkdirSync(join(root, "public"), { recursive: true });
 mkdirSync(join(root, "extension/icons"), { recursive: true });
-writeFileSync(join(root, "public/logo.png"), png(512, logoPixel));
+writeFileSync(join(root, "public/logo.png"), Buffer.from(LOGO_PNG_BASE64.replace(/\s/g, ""), "base64"));
 for (const s of [16, 32, 48, 128]) writeFileSync(join(root, `extension/icons/icon${s}.png`), png(s, logoPixel));
 
 // --- minimal ZIP writer (deflate) ---
