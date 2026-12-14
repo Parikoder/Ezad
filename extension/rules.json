@@ -1433,5 +1433,26 @@
    ],
    "domainType": "thirdParty"
   }
+ },
+ {
+  "id": 71,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "urlFilter": "||googletagmanager.com^",
+   "resourceTypes": [
+    "script",
+    "image",
+    "xmlhttprequest",
+    "sub_frame",
+    "media",
+    "object",
+    "ping",
+    "websocket",
+    "other"
+   ]
+  }
  }
 ]
