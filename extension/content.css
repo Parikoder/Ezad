@@ -1,0 +1,18 @@
+/* Hide common ad containers. Disabled when ezad is toggled off. */
+html:not(.ezad-off) ins.adsbygoogle,
+html:not(.ezad-off) .adsbygoogle,
+html:not(.ezad-off) [id^="google_ads_"],
+html:not(.ezad-off) [id^="div-gpt-ad"],
+html:not(.ezad-off) iframe[src*="doubleclick.net"],
+html:not(.ezad-off) iframe[src*="googlesyndication.com"],
+html:not(.ezad-off) .taboola,
+html:not(.ezad-off) [id^="taboola-"],
+html:not(.ezad-off) .outbrain,
+html:not(.ezad-off) [class*="OUTBRAIN"],
+html:not(.ezad-off) .ad-container,
+html:not(.ezad-off) .ad-wrapper,
+html:not(.ezad-off) .advertisement,
+html:not(.ezad-off) [data-ad-slot],
+html:not(.ezad-off) [data-ad-client] {
+  display: none !important;
+}

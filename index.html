@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ezad — a minimal ad blocker for Chrome</title>
+<meta name="description" content="ezad blocks ad and tracker requests before they load, and hides leftover ad slots. Free, open source, no account.">
+<link rel="icon" href="public/logo.png">
+<style>
+  :root{--bg:#0a0a0c;--panel:#141416;--line:#26262a;--text:#f5f5f7;--muted:#a1a1a6;--accent:#34ffaa}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.02em}
+  .brand img{width:34px;height:34px;border-radius:9px}
+  nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:22px} nav a:hover{color:var(--text)}
+  .hero{text-align:center;padding:72px 0 56px}
+  .hero img{width:104px;height:104px;border-radius:26px}
+  h1{font-size:clamp(40px,7vw,68px);letter-spacing:-.035em;line-height:1.02;margin:28px 0 16px}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--muted);font-size:19px;line-height:1.55;max-width:560px;margin:0 auto 34px}
+  .btn{display:inline-block;background:var(--accent);color:#04120b;font-weight:650;text-decoration:none;padding:15px 30px;border-radius:999px;font-size:16px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:10px}
+  .note{color:var(--muted);font-size:13px;margin-top:16px}
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h2{font-size:30px;letter-spacing:-.025em;margin:0 0 8px}
+  .lead{color:var(--muted);line-height:1.6;margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .card h3{margin:0 0 8px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+  ol{margin:0;padding:0;list-style:none;counter-reset:step}
+  ol li{counter-increment:step;display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);line-height:1.6;color:var(--muted)}
+  ol li:last-child{border-bottom:0}
+  ol li::before{content:counter(step);flex:0 0 30px;height:30px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px}
+  ol b{color:var(--text)} code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:13px;color:var(--text)}
+  footer{padding:34px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand"><img src="public/logo.png" alt="ezad logo">ezad</div>
+    <div><a href="#install">Install</a><a href="#use">Use</a><a href="https://github.com/Parikoder/ezad">GitHub</a></div>
+  </nav>
+
+  <header class="hero">
+    <img src="public/logo.png" alt="ezad logo">
+    <h1>Ads, blocked.<br><span>That&rsquo;s it.</span></h1>
+    <p class="sub">ezad is a minimal Chrome extension that stops ad and tracker requests before they load, and hides the empty slots they leave behind. No account, no settings maze.</p>
+    <a class="btn" href="public/ezad-extension.zip" download>Download ezad</a>
+    <a class="btn ghost" href="#install">Install steps</a>
+    <p class="note">Free and open source · Chrome &amp; Chromium browsers · ~30 KB</p>
+  </header>
+
+  <section>
+    <h2>What it does</h2>
+    <p class="lead">Small on purpose. One ruleset, one toggle.</p>
+    <div class="grid">
+      <div class="card"><h3>Blocks before loading</h3><p>Uses Chrome&rsquo;s built-in declarativeNetRequest engine to block known ad and tracker domains — DoubleClick, Taboola, Outbrain, Criteo and 60+ more — so they never download.</p></div>
+      <div class="card"><h3>Hides leftover slots</h3><p>Cosmetic filtering removes empty ad containers, so pages don&rsquo;t keep blank boxes where ads used to be.</p></div>
+      <div class="card"><h3>One toggle</h3><p>Click the ezad icon to turn blocking on or off. If a site breaks, toggle off and refresh.</p></div>
+      <div class="card"><h3>Private by design</h3><p>No analytics, no account, no data collection. The code is on GitHub — read every line.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <p class="lead">ezad isn&rsquo;t on the Chrome Web Store yet, so it installs in Developer mode. Two minutes, once.</p>
+    <ol>
+      <li><div><b>Download and unzip.</b> Click <b>Download ezad</b> above, then unzip <code>ezad-extension.zip</code>. You&rsquo;ll get a folder named <code>extension</code>.</div></li>
+      <li><div><b>Open Chrome extensions.</b> Go to <code>chrome://extensions</code> in your address bar.</div></li>
+      <li><div><b>Turn on Developer mode.</b> Flip the <b>Developer mode</b> switch in the top-right corner.</div></li>
+      <li><div><b>Load ezad.</b> Click <b>Load unpacked</b> and select the unzipped <code>extension</code> folder.</div></li>
+      <li><div><b>Pin it.</b> Click the puzzle-piece icon in Chrome&rsquo;s toolbar and pin <b>ezad</b> so the toggle is one click away.</div></li>
+    </ol>
+  </section>
+
+  <section id="use">
+    <h2>Use</h2>
+    <p class="lead">There is almost nothing to learn.</p>
+    <ol>
+      <li><div><b>Browse normally.</b> Blocking is on by default — ads and trackers are stopped before they load.</div></li>
+      <li><div><b>Toggle when needed.</b> Click the <b>ezad</b> icon and press <b>Turn off</b> if a site misbehaves, then refresh the page. Turn it back on the same way.</div></li>
+      <li><div><b>Update.</b> Download the new zip, replace the <code>extension</code> folder, then click the refresh icon on ezad&rsquo;s card at <code>chrome://extensions</code>.</div></li>
+    </ol>
+    <p class="lead" style="margin-top:26px">Honest limits: ezad is a lightweight blocker, not a full uBlock Origin. It won&rsquo;t remove every ad — especially ads served from the same domain as the site, like some YouTube ads — and a few sites may ask you to disable your ad blocker.</p>
+  </section>
+
+  <footer>
+    <span>ezad — built by Parikshith</span>
+    <span><a href="https://github.com/Parikoder/ezad">Source on GitHub</a> · MIT License</span>
+  </footer>
+</div>
+</body>
+</html>
