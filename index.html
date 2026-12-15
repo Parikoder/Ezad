@@ -35,27 +35,28 @@
   ol li::before{content:counter(step);flex:0 0 30px;height:30px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px}
   ol b{color:var(--text)} code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:13px;color:var(--text)}
 
-  .stage{position:relative;width:180px;height:180px;margin:0 auto;border-radius:38px;overflow:hidden;background:#0a0a0c}
-  .stage img.logo{position:absolute;inset:0;width:100%;height:100%;border-radius:38px}
-  .poster{position:absolute;inset:0;background:#f5eedc;display:grid;place-items:center}
-  .poster span{border:5px solid #141414;color:#c8281e;font-weight:800;font-size:64px;padding:18px 34px;letter-spacing:.02em}
-  .poster.top{clip-path:inset(0 0 50% 0)} .poster.bot{clip-path:inset(50% 0 0 0)}
-  .slash{position:absolute;left:-30%;top:110%;width:160%;height:5px;background:#fff;box-shadow:0 0 0 2px #dc281e;transform:rotate(-38deg);opacity:0}
-  .stage.v1.play .poster.top{animation:splitTop 2s ease forwards}
-  .stage.v1.play .poster.bot{animation:splitBot 2s ease forwards}
-  .stage.v1.play .slash{animation:slashMove 2s ease forwards}
-  .stage.v1.play img.logo{animation:settle 2s ease forwards}
-  @keyframes splitTop{0%,35%{transform:translate(0,0)}75%,100%{transform:translate(-115%,-40%)}}
-  @keyframes splitBot{0%,35%{transform:translate(0,0)}75%,100%{transform:translate(115%,40%)}}
-  @keyframes slashMove{0%,25%{opacity:0;transform:rotate(-38deg) translateX(-40%)}35%{opacity:1}55%,100%{opacity:0;transform:rotate(-38deg) translateX(45%)}}
-  @keyframes settle{0%,80%{transform:scale(1)}90%{transform:scale(1.04)}100%{transform:scale(1)}}
-  .stage.v2 .poster,.stage.v2 .slash{display:none}
-  .stage.v2.play img.logo{animation:inkReveal 2s ease forwards}
-  @keyframes inkReveal{0%{clip-path:circle(0% at 50% 50%);transform:translateY(-34px)}70%{clip-path:circle(75% at 50% 50%);transform:translateY(0)}85%{transform:translateY(3px)}100%{clip-path:circle(75% at 50% 50%);transform:translateY(0)}}
+  .stage{position:relative;width:220px;height:220px;margin:0 auto;border-radius:46px;overflow:hidden;background:#f5eedc;cursor:pointer}
+  .stage img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+  .stage img.final{opacity:1}
+  .stage .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+  .stage.v1.play img.raise{animation:raiseV1 2.5s ease forwards}
+  .stage.v1.play img.slash{animation:slashV1 2.5s ease forwards}
+  .stage.v1.play img.final{animation:finalV1 2.5s ease forwards}
+  @keyframes raiseV1{0%{opacity:1;transform:scale(1)}32%{opacity:1;transform:scale(1.05)}42%,100%{opacity:0;transform:scale(1.05)}}
+  @keyframes slashV1{0%,32%{opacity:0}42%{opacity:1;transform:translate(0,0)}48%{transform:translate(4px,-2px)}54%{transform:translate(-3px,2px)}62%{opacity:1;transform:translate(0,0)}78%,100%{opacity:0}}
+  @keyframes finalV1{0%,62%{opacity:0;transform:scale(1)}78%{opacity:1}90%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+  .stage.v2.play img.raise{animation:raiseV2 3s ease forwards}
+  .stage.v2.play .flash{animation:flashV2 3s ease forwards}
+  .stage.v2.play img.slash{animation:slashV2 3s ease forwards}
+  .stage.v2.play img.final{animation:finalV2 3s ease forwards}
+  @keyframes raiseV2{0%{opacity:1;transform:scale(1)}45%{opacity:1;transform:scale(1.09)}50%,100%{opacity:0;transform:scale(1.09)}}
+  @keyframes flashV2{0%,45%{opacity:0}50%{opacity:.9}56%,100%{opacity:0}}
+  @keyframes slashV2{0%,50%{opacity:0}56%{opacity:1;transform:scale(1.03) translate(0,0)}62%{transform:scale(1.03) translate(5px,-3px)}68%{transform:scale(1.03) translate(-4px,2px)}75%{opacity:1;transform:scale(1.03) translate(0,0)}88%,100%{opacity:0}}
+  @keyframes finalV2{0%,75%{opacity:0;transform:scale(1)}88%{opacity:1}94%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
   .anim-btns{margin-top:18px;display:flex;gap:8px;justify-content:center}
   .anim-btns button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;cursor:pointer}
   .anim-btns button.active{color:var(--text);border-color:var(--accent)}
-  @media (prefers-reduced-motion: reduce){.stage *{animation:none!important}.poster,.slash{display:none}}
+  @media (prefers-reduced-motion: reduce){.stage *{animation:none!important}.stage img{opacity:0}.stage img.final{opacity:1}}
   footer{padding:34px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   footer a{color:var(--muted)}
 </style>
@@ -68,15 +69,15 @@
   </nav>
 
   <header class="hero">
-    <div class="stage v1 play" id="stage" aria-label="ezad logo animation: samurai cuts the AD poster">
-      <img class="logo" src="public/logo.png" alt="ezad logo — samurai slashing an AD sign">
-      <div class="poster top"><span>AD</span></div>
-      <div class="poster bot"><span>AD</span></div>
-      <div class="slash"></div>
+    <div class="stage v1 play" id="stage" aria-label="ezad logo animation: the samurai raises his katana and cuts the AD poster">
+      <img class="final" src="public/logo.png" alt="ezad logo — samurai slashing an AD sign">
+      <img class="slash" src="public/frame-slash.png" alt="">
+      <img class="raise" src="public/frame-raise.png" alt="">
+      <div class="flash"></div>
     </div>
     <div class="anim-btns">
-      <button id="btn-v1" class="active" type="button">Version 1 · Slash</button>
-      <button id="btn-v2" type="button">Version 2 · Ink reveal</button>
+      <button id="btn-v1" class="active" type="button">Version 1 · Fast cut</button>
+      <button id="btn-v2" type="button">Version 2 · Dramatic</button>
     </div>
     <script>
       const stage=document.getElementById('stage');
