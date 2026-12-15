@@ -57,11 +57,30 @@
   .anim-btns button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;cursor:pointer}
   .anim-btns button.active{color:var(--text);border-color:var(--accent)}
   @media (prefers-reduced-motion: reduce){.stage *{animation:none!important}.stage img{opacity:0}.stage img.final{opacity:1}}
+
+  #intro{position:fixed;inset:0;z-index:50;background:#f5eedc;display:grid;place-items:center;animation:introOut .5s ease 2.6s forwards}
+  #intro .stage{width:min(72vw,420px);height:min(72vw,420px);border-radius:0;cursor:default}
+  @keyframes introOut{to{opacity:0;visibility:hidden}}
+  @media (prefers-reduced-motion: reduce){#intro{display:none}}
   footer{padding:34px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   footer a{color:var(--muted)}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+  <div class="stage v1 play">
+    <img class="final" src="public/logo.png" alt="">
+    <img class="slash" src="public/frame-slash.png" alt="">
+    <img class="raise" src="public/frame-raise.png" alt="">
+    <div class="flash"></div>
+  </div>
+</div>
+<script>
+  (function(){var intro=document.getElementById('intro');
+    function done(){intro.style.display='none';}
+    intro.addEventListener('click',done);
+    setTimeout(done,3200);})();
+</script>
 <div class="wrap">
   <nav>
     <div class="brand"><img src="public/logo.png" alt="ezad logo">ezad</div>
