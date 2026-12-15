@@ -6,6 +6,9 @@
 <title>ezad — a minimal ad blocker for Chrome</title>
 <meta name="description" content="ezad blocks ad and tracker requests before they load, and hides leftover ad slots. Free, open source, no account.">
 <link rel="icon" href="public/logo.png">
+<link rel="preload" as="image" href="public/frame-raise.png">
+<link rel="preload" as="image" href="public/frame-slash.png">
+<link rel="preload" as="image" href="public/logo.png">
 <style>
   :root{--bg:#0a0a0c;--panel:#141416;--line:#26262a;--text:#f5f5f7;--muted:#a1a1a6;--accent:#ff4b3a}
   *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;-webkit-font-smoothing:antialiased}
@@ -58,7 +61,7 @@
   .anim-btns button.active{color:var(--text);border-color:var(--accent)}
   @media (prefers-reduced-motion: reduce){.stage *{animation:none!important}.stage img{opacity:0}.stage img.final{opacity:1}}
 
-  #intro{position:fixed;inset:0;z-index:50;background:#f5eedc;display:grid;place-items:center;animation:introOut .5s ease 2.6s forwards}
+  #intro{position:fixed;inset:0;z-index:50;background:#f5eedc;display:grid;place-items:center;transition:opacity .5s ease}
   #intro .stage{width:min(72vw,420px);height:min(72vw,420px);border-radius:0;cursor:default}
   @keyframes introOut{to{opacity:0;visibility:hidden}}
   @media (prefers-reduced-motion: reduce){#intro{display:none}}
@@ -68,7 +71,7 @@
 </head>
 <body>
 <div id="intro" aria-hidden="true">
-  <div class="stage v1 play">
+  <div class="stage v1" id="intro-stage">
     <img class="final" src="public/logo.png" alt="">
     <img class="slash" src="public/frame-slash.png" alt="">
     <img class="raise" src="public/frame-raise.png" alt="">
@@ -76,10 +79,14 @@
   </div>
 </div>
 <script>
-  (function(){var intro=document.getElementById('intro');
-    function done(){intro.style.display='none';}
+  (function(){var intro=document.getElementById('intro'),stage=document.getElementById('intro-stage');
+    function done(){intro.style.opacity='0';setTimeout(function(){intro.style.display='none';},550);}
     intro.addEventListener('click',done);
-    setTimeout(done,3200);})();
+    var imgs=stage.querySelectorAll('img'),loaded=0;
+    function start(){stage.classList.add('play');setTimeout(done,2700);}
+    imgs.forEach(function(img){function tick(){if(++loaded>=imgs.length)start();}
+      if(img.complete&&img.naturalWidth)tick();else{img.addEventListener('load',tick);img.addEventListener('error',tick);}});
+    setTimeout(function(){if(!stage.classList.contains('play'))start();},2500);})();
 </script>
 <div class="wrap">
   <nav>
