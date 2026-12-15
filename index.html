@@ -43,15 +43,15 @@
   .stage.v1.play img.slash{animation:slashV1 2.5s ease forwards}
   .stage.v1.play img.final{animation:finalV1 2.5s ease forwards}
   @keyframes raiseV1{0%{opacity:1;transform:scale(1)}32%{opacity:1;transform:scale(1.05)}42%,100%{opacity:0;transform:scale(1.05)}}
-  @keyframes slashV1{0%,32%{opacity:0}42%{opacity:1;transform:translate(0,0)}48%{transform:translate(4px,-2px)}54%{transform:translate(-3px,2px)}62%{opacity:1;transform:translate(0,0)}78%,100%{opacity:0}}
+  @keyframes slashV1{0%,32%{opacity:0}42%,62%{opacity:1}78%,100%{opacity:0}}
   @keyframes finalV1{0%,62%{opacity:0;transform:scale(1)}78%{opacity:1}90%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
   .stage.v2.play img.raise{animation:raiseV2 3s ease forwards}
   .stage.v2.play .flash{animation:flashV2 3s ease forwards}
   .stage.v2.play img.slash{animation:slashV2 3s ease forwards}
   .stage.v2.play img.final{animation:finalV2 3s ease forwards}
   @keyframes raiseV2{0%{opacity:1;transform:scale(1)}45%{opacity:1;transform:scale(1.09)}50%,100%{opacity:0;transform:scale(1.09)}}
-  @keyframes flashV2{0%,45%{opacity:0}50%{opacity:.9}56%,100%{opacity:0}}
-  @keyframes slashV2{0%,50%{opacity:0}56%{opacity:1;transform:scale(1.03) translate(0,0)}62%{transform:scale(1.03) translate(5px,-3px)}68%{transform:scale(1.03) translate(-4px,2px)}75%{opacity:1;transform:scale(1.03) translate(0,0)}88%,100%{opacity:0}}
+  @keyframes flashV2{0%,100%{opacity:0}}
+  @keyframes slashV2{0%,50%{opacity:0}56%,75%{opacity:1}88%,100%{opacity:0}}
   @keyframes finalV2{0%,75%{opacity:0;transform:scale(1)}88%{opacity:1}94%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
   .anim-btns{margin-top:18px;display:flex;gap:8px;justify-content:center}
   .anim-btns button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;cursor:pointer}
