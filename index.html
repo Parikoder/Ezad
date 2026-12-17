@@ -64,6 +64,11 @@
   #intro .stage{width:min(80vw,480px);height:min(80vw,480px);border-radius:0;cursor:default}
   #intro .stage.v1.play img{animation-duration:4s}
   @keyframes introOut{to{opacity:0;visibility:hidden}}
+  .game-card{display:flex;gap:24px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;flex-wrap:wrap}
+  .game-card img{width:132px;height:132px;border-radius:20px;object-fit:cover;flex:0 0 auto}
+  .game-card .game-body{flex:1 1 260px;min-width:0}
+  .game-card h3{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
+  .game-card p{margin:0 0 18px;color:var(--muted);line-height:1.6}
   footer{padding:34px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   footer a{color:var(--muted)}
 </style>
@@ -152,6 +157,19 @@
       <li><div><b>Update.</b> Download the new zip, replace the <code>extension</code> folder, then click the refresh icon on ezad&rsquo;s card at <code>chrome://extensions</code>.</div></li>
     </ol>
     <p class="lead" style="margin-top:26px">Honest limits: ezad is a lightweight blocker, not a full uBlock Origin. It won&rsquo;t remove every ad — especially ads served from the same domain as the site, like some YouTube ads — and a few sites may ask you to disable your ad blocker.</p>
+  </section>
+
+  <section id="game">
+    <h2>Also by Parikshith</h2>
+    <p class="lead">Same maker, fewer ads, more moon dust.</p>
+    <div class="game-card">
+      <img src="public/man-on-the-moon-logo.jpg" alt="Man on the Moon logo — an astronaut with a broom between two rabbits on a cloud under a golden moon" width="384" height="384" loading="lazy">
+      <div class="game-body">
+        <h3>Man on the Moon</h3>
+        <p>A free 3D first-person moon-sweeping game in your browser: clean the Moon with a toothbrush, sell the dust, upgrade your tools and vehicles — solo or in co-op with up to 4 players.</p>
+        <a class="btn" href="https://onthemoon.vercel.app">Play Man on the Moon</a>
+      </div>
+    </div>
   </section>
 
   <footer>

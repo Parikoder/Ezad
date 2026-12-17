@@ -3,6 +3,7 @@
 import { deflateSync, deflateRawSync, inflateSync } from "node:zlib";
 import { LOGO_PNG_BASE64 } from "./logo-data.mjs";
 import { FRAME_RAISE, FRAME_SLASH } from "./frames-data.mjs";
+import { MOTM_LOGO_JPEG_BASE64 } from "./motm-logo-data.mjs";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
@@ -92,6 +93,7 @@ mkdirSync(join(root, "extension/icons"), { recursive: true });
 writeFileSync(join(root, "public/logo.png"), Buffer.from(LOGO_PNG_BASE64.replace(/\s/g, ""), "base64"));
 writeFileSync(join(root, "public/frame-raise.png"), Buffer.from(FRAME_RAISE.replace(/\s/g, ""), "base64"));
 writeFileSync(join(root, "public/frame-slash.png"), Buffer.from(FRAME_SLASH.replace(/\s/g, ""), "base64"));
+writeFileSync(join(root, "public/man-on-the-moon-logo.jpg"), Buffer.from(MOTM_LOGO_JPEG_BASE64.replace(/\s/g, ""), "base64"));
 for (const s of [16, 32, 48, 128]) writeFileSync(join(root, `extension/icons/icon${s}.png`), png(s, logoPixel));
 
 // --- minimal ZIP writer (deflate) ---
